@@ -5,20 +5,45 @@ keywords on web pages. Roughly 14k users on the Chrome Web Store.
 
 ## Where things live
 
-This project is split across two systems. Check the right one before starting work.
+This project is split across three systems. Check the right one before starting work.
 
 | What | Where |
 |---|---|
 | **Code** | `https://github.com/tonylopes/pearls-chrome.git` (this repository) |
 | **Documentation** | Notion — [Pearls](https://app.notion.com/p/3dfdc052afb181fba993e4faca331597) project |
-| **Tasks / backlog** | Notion — [Tasks](https://app.notion.com/p/0ed57bf1aafe42078f1ea53e303a7af7) database in that project |
+| **Tasks / backlog** | Solaris, Tony's own system, through `scripts/tasks.py` ([below](#the-task-list)) |
 
-**Notion is the system of record for documentation and tasks.** The repository holds code
+**Notion is the system of record for documentation.** The repository holds code
 only. Do not create design documents, plans, or status notes as files in this repo — write
 them to the Notion project instead. The `doc/` folder that once held local copies of these
 documents has been deleted — do not recreate it.
 
-Likewise, task state lives in the Notion Tasks database, not in TODO files or code comments.
+Likewise, task state lives in the task list, not in TODO files or code comments. The Notion
+Tasks database is a frozen copy from 2026-12-24: never read a status from it and never write
+to it.
+
+## The task list
+
+Pearls is one of the projects Tony follows in Solaris. The script reaches the tasks of this
+project and nothing else:
+
+```bash
+python3 scripts/tasks.py project      # what the project is, the decisions already made, the milestones
+python3 scripts/tasks.py list         # the open tasks; --all for the done ones too
+python3 scripts/tasks.py show 767     # one task, with its full text
+python3 scripts/tasks.py new "Title" --milestone Backlog --detail "Why, and how to know it is done"
+python3 scripts/tasks.py update 767 --status doing
+```
+
+- **Before starting**, find the task in the list, or create one, and set it to `doing`.
+- **When you finish**, set it to `done` in the same piece of work as the commit.
+- `--detail` replaces the whole text. To add to it, read it with `show` first.
+- An idea Tony refuses is `dropped`, not deleted. Do not propose it again.
+- Give a task a `--due` date only when Tony asks for one: a dated task becomes an alert in
+  Tony's inbox.
+- **If the script says there is no access, tell Tony and go on without it.** The key is set up
+  by Tony, on the laptop or in the cloud environment. Never ask for it in the chat, print it,
+  or write it in this repository, which is public. Do not fall back to Notion.
 
 ## Documentation index
 
@@ -38,8 +63,9 @@ identifiers are defined in the Bug Fixing Plan, not in this repository.
 ## Repository layout
 
 ```
-pearls/          the extension itself — everything that ships
-__tests__/       Jest suites (9 jsdom + 1 Puppeteer E2E)
+pearls/           the extension itself — everything that ships
+__tests__/        Jest suites (9 jsdom + 1 Puppeteer E2E)
+scripts/tasks.py  reads and changes this project's task list; it does not ship
 ```
 
 `pearls/manifest.json` is one level down from the repository root. Anything that needs the

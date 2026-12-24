@@ -23,8 +23,9 @@ lives one level down.
 
 ## Documentation
 
-Design documents, plans, and the task backlog live in the
+Design documents and plans live in the
 **[Pearls project in Notion](https://app.notion.com/p/3dfdc052afb181fba993e4faca331597)**.
+The task backlog is read with `python3 scripts/tasks.py list`, which needs a key of its own.
 This repository holds code only.
 
 ## Last update — 1.0.9.4
