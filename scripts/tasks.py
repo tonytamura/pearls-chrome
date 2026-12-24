@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""This project's task list. It lives in Solaris, Tony's own system, and not in this repository or in Notion.
+"""This project's task list. It lives in Solaris, Tony's own system, and not in this repository.
 
   python3 scripts/tasks.py project                       # what the project is, the decisions made, the milestones
   python3 scripts/tasks.py list [--all] [--milestone "Release 1"]

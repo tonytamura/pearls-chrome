@@ -5,22 +5,19 @@ keywords on web pages. Roughly 14k users on the Chrome Web Store.
 
 ## Where things live
 
-This project is split across three systems. Check the right one before starting work.
-
 | What | Where |
 |---|---|
 | **Code** | `https://github.com/tonylopes/pearls-chrome.git` (this repository) |
-| **Documentation** | Notion — [Pearls](https://app.notion.com/p/3dfdc052afb181fba993e4faca331597) project |
+| **Documentation** | [`docs/`](docs/), in this repository ([index](#documentation-index)) |
+| **Product plan (V2)** | Solaris, through `python3 scripts/tasks.py project` |
 | **Tasks / backlog** | Solaris, Tony's own system, through `scripts/tasks.py` ([below](#the-task-list)) |
 
-**Notion is the system of record for documentation.** The repository holds code
-only. Do not create design documents, plans, or status notes as files in this repo — write
-them to the Notion project instead. The `doc/` folder that once held local copies of these
-documents has been deleted — do not recreate it.
+**`docs/` is the only home for the documentation** (it moved here from Notion on 2026-12-24):
+read the page there before changing what it describes, and write any design document there.
+This repository is public, and so is `docs/`: how the extension works goes there; naming,
+telemetry, donations, rollout and numbers of users stay in Solaris.
 
-Likewise, task state lives in the task list, not in TODO files or code comments. The Notion
-Tasks database is a frozen copy from 2026-12-24: never read a status from it and never write
-to it.
+Task state lives in the task list, not in TODO files or code comments.
 
 ## The task list
 
@@ -43,22 +40,21 @@ python3 scripts/tasks.py update 767 --status doing
   Tony's inbox.
 - **If the script says there is no access, tell Tony and go on without it.** The key is set up
   by Tony, on the laptop or in the cloud environment. Never ask for it in the chat, print it,
-  or write it in this repository, which is public. Do not fall back to Notion.
+  or write it in this repository, which is public.
 
 ## Documentation index
 
 | Document | Purpose |
 |---|---|
-| [System Design](https://app.notion.com/p/3e0dc052afb181d094a4f10028ec71db) | The architecture as built: components, message API, storage schema |
-| [Bug Fixing Plan](https://app.notion.com/p/3e0dc052afb1817e8c81f4dc72583cea) | Known defects (BUG-01 … BUG-16), root causes, proposed fixes |
-| [UI & UX Upgrade Plan](https://app.notion.com/p/3e0dc052afb18117a18bcc8ca5cf0ae4) | Popup redesign, with per-feature implementation status |
-| [Word Finding & Highlighting Engine Upgrade](https://app.notion.com/p/3e0dc052afb18194b59fcce95cd67092) | Planned rewrite onto the CSS Custom Highlight API |
-| [Testing Guide](https://app.notion.com/p/3e0dc052afb18197b19bcfd945a8e86e) | Suite inventory, how to run it, known coverage gaps |
-| [Deployment Guide](https://app.notion.com/p/3e0dc052afb1817f8e81cb210540634f) | Packaging and publishing to the Chrome Web Store |
-| [Plan V2](https://app.notion.com/p/3dfdc052afb1815bbe02dd0673cf51df) | Product plan: naming, telemetry, donations, rollout |
+| [System Design](docs/system-design.md) | The architecture as built: components, message API, storage schema |
+| [Bug Fixing Plan](docs/bug-fixing-plan.md) | Known defects (BUG-01 … BUG-16), root causes, proposed fixes |
+| [UI & UX Upgrade Plan](docs/ui-ux-upgrade-plan.md) | Popup redesign, with per-feature implementation status |
+| [Word Finding & Highlighting Engine Upgrade](docs/highlighting-engine-upgrade.md) | Planned rewrite onto the CSS Custom Highlight API |
+| [Testing Guide](docs/testing-guide.md) | Suite inventory, how to run it, known coverage gaps |
+| [Deployment Guide](docs/deployment-guide.md) | Packaging and publishing to the Chrome Web Store |
 
 Defects are referred to by their `BUG-nn` identifier throughout the code discussions; those
-identifiers are defined in the Bug Fixing Plan, not in this repository.
+identifiers are defined in the [Bug Fixing Plan](docs/bug-fixing-plan.md).
 
 ## Repository layout
 
@@ -126,5 +122,5 @@ This is per-clone configuration, so a fresh clone over HTTPS needs the switch ag
   (`__tests__/css_isolation_and_formatting.test.js`); treat a failure there as a real leak.
 - **Version numbers are duplicated** between `pearls/manifest.json` and `package.json` and
   are currently out of sync. Check both when releasing.
-- When a change contradicts what the System Design document describes, update that Notion
+- When a change contradicts what the System Design document describes, update that
   page as part of the same piece of work.
